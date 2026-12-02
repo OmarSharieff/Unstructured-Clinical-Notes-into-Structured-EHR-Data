@@ -1,0 +1,185 @@
+{
+  "type": "object",
+  "properties": {
+    "schema_version": {
+      "const": "0.1"
+    },
+    "note_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "annotated",
+        "reviewed"
+      ]
+    },
+    "annotator": {
+      "type": "string"
+    },
+    "reviewer": {
+      "type": "string"
+    },
+    "comment": {
+      "type": "string"
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/item"
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "note_id",
+    "source_sha256",
+    "status",
+    "annotator",
+    "reviewer",
+    "comment",
+    "items"
+  ],
+  "additionalProperties": false,
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Proposed MVED annotation v0.1 \u2014 not FHIR",
+  "$defs": {
+    "evidence": {
+      "type": "object",
+      "properties": {
+        "start": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "end": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "quote": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "start",
+        "end",
+        "quote"
+      ],
+      "additionalProperties": false
+    },
+    "attribute": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "enum": [
+            "dose",
+            "dose_unit",
+            "route",
+            "frequency",
+            "duration",
+            "action",
+            "reaction",
+            "value",
+            "unit",
+            "timing"
+          ]
+        },
+        "value": {
+          "type": "string",
+          "minLength": 1
+        },
+        "evidence": {
+          "$ref": "#/$defs/evidence"
+        }
+      },
+      "required": [
+        "name",
+        "value",
+        "evidence"
+      ],
+      "additionalProperties": false
+    },
+    "item": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "reason_for_visit",
+            "history",
+            "condition",
+            "medication",
+            "allergy",
+            "observation",
+            "plan"
+          ]
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1
+        },
+        "assertion": {
+          "type": "string",
+          "enum": [
+            "affirmed",
+            "negated",
+            "uncertain",
+            "conditional"
+          ]
+        },
+        "temporality": {
+          "type": "string",
+          "enum": [
+            "current",
+            "historical",
+            "planned",
+            "unspecified"
+          ]
+        },
+        "experiencer": {
+          "type": "string",
+          "enum": [
+            "patient",
+            "family",
+            "other",
+            "unspecified"
+          ]
+        },
+        "evidence": {
+          "$ref": "#/$defs/evidence"
+        },
+        "attributes": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/attribute"
+          }
+        },
+        "review_reasons": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      },
+      "required": [
+        "kind",
+        "text",
+        "assertion",
+        "temporality",
+        "experiencer",
+        "evidence",
+        "attributes",
+        "review_reasons"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

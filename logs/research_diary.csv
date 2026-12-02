@@ -1,0 +1,2 @@
+date,activity,inputs_and_versions,what_was_done,evidence_or_output,time_minutes,limitations,next_step
+2026-11-14,Review of Notebook 01,attached saved notebook,Reviewed code and saved outputs,docs/plan_review.md,,Raw CSV not rerun,Annotate five development notes

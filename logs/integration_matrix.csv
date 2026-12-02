@@ -1,0 +1,2 @@
+openemr_version,image_digest,resource,operation,advertised_support,synthetic_test_status,readback_agreement,limitations
+UNCONFIRMED,UNCONFIRMED,Observation,create,not_checked,not_run,not_run,Confirm installed version and scopes

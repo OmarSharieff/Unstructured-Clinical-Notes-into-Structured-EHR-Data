@@ -1,0 +1,76 @@
+{
+  "schema_version": "0.1",
+  "note_id": "synthetic_001",
+  "source_sha256": "c2c69a6a69bcc4aa53ae60d159fc848bf93b683e5c5a74ce6bbcdc5ec1caf31d",
+  "status": "annotated",
+  "annotator": "synthetic_example_author",
+  "reviewer": "",
+  "comment": "Synthetic teaching example; not gold data.",
+  "items": [
+    {
+      "kind": "medication",
+      "text": "aspirin",
+      "assertion": "affirmed",
+      "temporality": "current",
+      "experiencer": "patient",
+      "evidence": {
+        "start": 0,
+        "end": 38,
+        "quote": "The patient takes aspirin 75 mg daily."
+      },
+      "attributes": [
+        {
+          "name": "dose",
+          "value": "75",
+          "evidence": {
+            "start": 26,
+            "end": 31,
+            "quote": "75 mg"
+          }
+        },
+        {
+          "name": "dose_unit",
+          "value": "mg",
+          "evidence": {
+            "start": 26,
+            "end": 31,
+            "quote": "75 mg"
+          }
+        },
+        {
+          "name": "frequency",
+          "value": "daily",
+          "evidence": {
+            "start": 32,
+            "end": 37,
+            "quote": "daily"
+          }
+        },
+        {
+          "name": "action",
+          "value": "takes",
+          "evidence": {
+            "start": 12,
+            "end": 17,
+            "quote": "takes"
+          }
+        }
+      ],
+      "review_reasons": []
+    },
+    {
+      "kind": "allergy",
+      "text": "allergies",
+      "assertion": "negated",
+      "temporality": "current",
+      "experiencer": "patient",
+      "evidence": {
+        "start": 39,
+        "end": 58,
+        "quote": "No known allergies."
+      },
+      "attributes": [],
+      "review_reasons": []
+    }
+  ]
+}

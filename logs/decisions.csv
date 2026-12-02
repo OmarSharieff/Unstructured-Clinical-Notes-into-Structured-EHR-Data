@@ -1,0 +1,2 @@
+decision_id,date,question,options,decision,rationale,evidence,status
+D001,2026-11-14,Next milestone,annotation or model training,dev-only annotation pilot,Reference schema needed before modelling,docs/plan_review.md,proposed

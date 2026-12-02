@@ -1,0 +1,176 @@
+\documentclass[a4paper]{book}
+% Based on the template supplied by the student.
+% Install the VUB package/assets: https://gitlab.com/rubdos/texlive-vub
+\usepackage{vub}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{amsmath}
+\usepackage{url}
+\usepackage[numbers]{natbib}
+\newcommand{\pending}[1]{\par\noindent\textbf{Work remaining:} #1\par}
+\title{Methodologies for Adapting Local Large Language Models for Reliable Transformation of Unstructured Clinical Notes into Structured EHR Data}
+% Confirm the official degree/faculty wording with the programme secretariat.
+\pretitle{\flushleft{Graduation thesis submitted in partial fulfilment of the requirements for the degree of Master of Applied Sciences and Engineering: Applied Computer Science}}
+\subtitle{Working draft: study protocol and data preparation}
+\author{Mohammad Omar Sharieff}
+\date{Working draft, 14 November 2026}
+\promotors{Promotor: Prof. Iris Steenhout}
+% Retained from supplied template; confirm programme-specific faculty wording.
+\faculty{sciences and bioengineering sciences}
+
+\begin{document}
+\frontmatter
+\maketitle
+% If a Dutch title page is required, insert the approved translation and
+% official degree/faculty wording here, then call \maketitle again.
+% Do not submit this working draft with unconfirmed administrative wording.
+
+\chapter{Abstract}
+This thesis investigates methods for adapting locally executed large language models to transform unstructured clinical notes into structured electronic health record data. The proposed pipeline separates evidence-supported extraction, terminology normalization, FHIR mapping and ingestion into an OpenEMR sandbox. Reliability is assessed through human reference annotations, explicit missingness handling, error analysis and reproducible experiments. Prompt-based methods and, subject to labelled data and computing availability, parameter-efficient adaptation will be compared. The initial data-preparation notebook records cleaning, exact-text deduplication and a seeded development/test split of a proxy transcription dataset. Model evaluation and end-to-end integration have not yet been completed. This abstract describes the current protocol and must be replaced with an evidence-based summary after final evaluation.
+
+\chapter{Document status and evidence}
+This is a working research document, not a completed thesis. The approved title is supplied by the student. The attached proposal defines the initial scope and four research questions. The supervisor's email requires a manually annotated reference subset, separation of development and final testing, attention to invented facts, and reproducible model and prompt records.
+
+Completed work in this draft refers only to code and saved outputs in Notebook 01. The underlying CSV and exported splits were not available for independent reproduction during this review. Proposed procedures use future tense. Blank results and unimplemented components are explicitly identified; no clinical performance is inferred from data-preparation counts. The proposed schema and protocol require review before being treated as final methods.
+\tableofcontents
+\mainmatter
+
+\chapter{Introduction}
+\section{Problem and motivation}
+Clinical notes contain information expressed in narrative form, while structured records require explicit fields, relationships and terminology. Converting between these representations involves more than identifying words: a diagnosis may be uncertain, a medication may be historical, and an apparent patient condition may actually concern a family member. An extraction system must preserve these distinctions rather than silently making the record more definite than its source.
+
+The European Health Data Space provides a policy context for health-data access and exchange, with phased implementation \citep{ehds}. This motivates studying interoperable representations; it does not establish that any system producing FHIR is legally or clinically compliant. This thesis is a feasibility study of a local prototype with explicit limitations.
+
+\section{Objective and scope}
+The objective is to evaluate whether an existing local language model can be adapted to extract and normalize encounter information reliably enough to support a reviewed import workflow. The proposal includes reason for visit, relevant history, selected findings, assessment/problems, plans, medication changes, allergies and observations where present. Device integration, imaging pipelines and detailed billing remain outside the core scope.
+
+A minimum viable encounter dataset will be agreed before model experiments. Local execution is a deployment property, not a guarantee of privacy or safety: data access, logging, human review and appropriate retention still require deliberate design.
+
+\section{Research questions}
+The four questions below retain the structure of the supplied proposal:
+\begin{enumerate}
+\item Can a local LLM reliably extract structured encounter elements without inventing facts?
+\item Can the extracted items be normalized to codes and units with acceptable accuracy and explicit uncertainty handling?
+\item Can the resulting FHIR artifacts be ingested through the OpenEMR FHIR interface, and what gaps appear?
+\item What operational constraints arise for on-premises deployment, including compute, latency and workflow impact?
+\end{enumerate}
+Prompt engineering, constrained generation and parameter-efficient fine-tuning are experimental methods under these questions. Any formal change to the research questions will be recorded and discussed with the supervisor.
+
+\chapter{Background and related work}
+\section{Clinical extraction and local models}
+Clinical information extraction should be distinguished from general question answering or medical knowledge evaluation. The relevant outcome here is fidelity to a particular note. Farzi et al. investigate clinical entity and relation extraction with approximately one-billion-parameter models and compare adaptation approaches \citep{farzi2024}. This provides motivation for beginning with small local models, but does not predict performance on the current task.
+
+Shimizu et al. study LLM-produced annotations for adaptation under data-sharing restrictions \citep{shimizu2025}. Their work motivates examining annotation provenance and label cost. In this thesis, model-assisted training labels, if used, will be separated from independent human evaluation references.
+
+\section{Adaptation and structured generation}
+Prompting changes model input without changing weights. Supervised adaptation requires paired notes and target annotations. QLoRA trains low-rank adapters through a frozen quantized model \citep{qlora}. Its efficiency motivates a possible comparison but does not remove the need for labelled data, suitable hardware and careful evaluation. Grammar or schema constraints address output structure; they cannot establish that the extracted facts are supported by the note.
+
+\section{FHIR and terminology}
+FHIR validation covers several layers, including structure, cardinality, value constraints, terminology bindings, invariants and profile requirements \citep{fhirvalidation}. An intermediate JSON schema checks only a subset of these concerns. Clinical truthfulness is a further, separate requirement.
+
+MedicationStatement and MedicationRequest represent different meanings: reported use is not the same as an order \citep{medicationstatement}. Consequently, a medication mention cannot automatically become a prescription. The pipeline will preserve source context and reject or flag unsupported mappings.
+
+European alignment will be described against explicit published profiles, rather than an unversioned claim of compliance. The HL7 Europe guide consulted during planning is a changing continuous build \citep{europe}; the implemented conformance target remains to be selected.
+
+\section{Literature review method}
+The initial reference collection is a starting set, not a completed systematic review. Searches will cover clinical extraction, local-model adaptation, structured generation, factual reliability and EHR interoperability. For each study, the literature matrix will record task, dataset, language, model, supervision, reference-annotation method, leakage controls, metrics, compute and limitations. Full-text conclusions will be distinguished from abstract-level observations.
+\pending{Read full texts; add directly relevant factuality and constrained-generation studies; record search dates and selection criteria. Do not compare headline F1 values across incompatible tasks.}
+
+\chapter{Data and preprocessing}
+\section{Source and provenance}
+The supervisor supplied a proxy dataset named \texttt{mtsamples.csv} while the original dataset was unavailable. Notebook 01 reads the CSV with its first column as the source index, computes a raw-file SHA-256 hash, and records the execution environment. The dataset's exact acquisition source, redistribution conditions and intended clinical population remain to be documented.
+
+\section{Implemented preparation}
+The notebook strips leading and trailing whitespace from specialty labels and transcriptions, removes missing and empty transcriptions, and drops identical transcription strings. It then retains the specialty labels General Medicine and Consult -- History and Phy. Note identifiers are derived from source row IDs. These labels are proxies for the intended scope, not verified evidence of outpatient encounter type.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{lr}\toprule
+Stage recorded in Notebook 01 & Count\\\midrule
+Loaded records & 4,999\\
+Non-empty transcriptions & 4,966\\
+Distinct stripped transcriptions & 2,357\\
+Selected notes after specialty filtering & 212\\
+Development notes & 40\\
+Held-out test notes & 40\\\bottomrule
+\end{tabular}
+\caption{Saved notebook outputs. These counts have not been independently reproduced from the raw CSV in this review.}
+\end{table}
+
+Of the retained notes, the saved output reports 157 labelled General Medicine and 55 labelled Consult -- History and Phy. The development sample contains 29 and 11 notes respectively; the test sample contains 30 and 10. A seeded random sample of 80 records is drawn with seed 42 and divided into two sets of 40. Assertions check disjoint note IDs and exact transcription strings. The manifest stores IDs, counts, the raw checksum and Python/pandas versions.
+
+\section{Limitations identified during review}
+Global deduplication precedes specialty filtering and keeps the first copy. A text associated with multiple specialties may therefore be excluded depending on which label occurs first. A revised cohort design should preserve the labels associated with every duplicate group and explicitly define eligibility. Existing splits must not be silently replaced.
+
+Exact deduplication does not establish independence from near duplicates or shared patients. No patient-level grouping has been demonstrated. The combined encounter export also contains held-out notes and must not be used casually for examples or training. Descriptions, keywords and titles will be excluded from model input initially to avoid introducing metadata unavailable in the intended note-only workflow.
+
+The remaining 132 selected notes are merely candidates for training. They are not an existing labelled training set. Data rights, annotation quality, duplicate relationships and representation of the target population remain limitations.
+
+\chapter{Reference annotation protocol}
+\section{Minimum dataset and evidence}
+The proposed intermediate schema records each item's category, literal text, assertion, temporality, experiencer, evidence span and category-specific attributes. Categories cover visit reason, history, conditions, medication, allergies, observations and plans. Every attribute retains supporting text; absent information is left absent rather than inferred.
+
+Offsets refer to zero-based Unicode character positions with an exclusive end index. A source-text checksum detects edits that would invalidate offsets. A matching quote proves only that the text exists; it does not prove that a dose belongs to a particular drug or that a diagnosis is affirmed.
+
+\section{Pilot and adjudication}
+Five development notes will be annotated first. Ambiguous boundaries and context rules will be logged and the guide revised before scaling. A separately reviewed subset will be used to assess annotation disagreements where a qualified reviewer is available. Reviewer identity, disagreements and their resolutions will be recorded. Single-annotator references will be described as such if independent review is unavailable.
+
+\section{Development and test separation}
+Both development and test sets require reference labels. Preferably, an independent annotator will label test notes without model outputs. If the student must annotate both, the guide will be frozen first, test annotations will be created without model assistance and sealed, and prior exposure will be disclosed. Test results will not guide prompts, checkpoint selection or error-driven modifications.
+
+\chapter{System design and experimental methods}
+\section{Proposed architecture}
+The pipeline will separate note extraction, evidence checks, terminology normalization, FHIR mapping and sandbox ingestion. This decomposition enables errors to be assigned to the stage that introduced them. Source text and evidence will be retained for review. Synthetic administrative identifiers will be created outside the extractor and distinguished from clinical facts.
+
+\section{Model comparisons}
+A single small instruction model will establish a local baseline. Comparisons will hold the base checkpoint and input data fixed while varying zero-shot versus few-shot prompting and constrained versus unconstrained generation. Demonstrations will come from training data or a designated prompt-building subset excluded from scored development evaluation. Evidence gates will be evaluated separately from raw model performance.
+
+A LoRA/QLoRA condition will be attempted only if enough paired training annotations and compute are available. Model identity, immutable revision, tokenizer, quantization, inference settings and training parameters will be recorded. The number of annotated training examples and any learning-curve experiment will be reported. A failed or infeasible adaptation experiment is a constraint finding, not a reason to fabricate a comparison.
+
+\section{Normalization}
+The first extraction stage will retain literal wording. A subsequent normalizer will use versioned terminology candidates and allow abstention when a code cannot be supported. Code accuracy will be assessed both on gold extractions and end-to-end predicted extractions to distinguish mapping errors from extraction errors. Units and codes will never be guessed solely to satisfy a required field.
+
+\section{OpenEMR integration}
+The installed release and container digest will be pinned. Its CapabilityStatement and Swagger definitions will be inspected per resource and operation; documentation for a development branch does not prove support in the installed release \citep{openemr}. One synthetic create/read-back experiment will precede model-driven ingestion. Missing resources or operations will be documented. A fallback through another API, if needed, will be identified explicitly rather than described as FHIR ingestion.
+
+\section{Computing and reproducibility}
+VUB's published access instructions require a professor/promoter to request an account for non-PhD students \citep{hpc}. Schema work, annotation, evaluator fixtures and writing will continue while access is pending. Each experiment will retain code and data hashes, prompt text, raw responses, validation failures, model configuration, hardware, latency and memory measurements.
+
+\chapter{Evaluation protocol}
+\section{Extraction and reliability}
+Precision, recall and F1 will be computed using a frozen one-to-one matching policy. Entity context and attribute attachment will be evaluated, including dosage, negation, temporality and experiencer. Duplicate predictions will not earn repeated true positives. Empty predictions will incur missed-reference errors. Invalid responses and timeouts remain in the attempted-note denominator.
+
+Unsupported facts will be manually distinguished from harmless lexical differences. Reported outputs will include raw performance and performance after review gates, with coverage, so abstention cannot be mistaken for complete extraction. Exact-note accuracy and category-level denominators will accompany aggregate metrics.
+
+\section{Conformance and ingestion}
+JSON parsing, intermediate-schema checks, FHIR validation, terminology validation and create/read-back outcomes will be reported separately. Passing one stage does not imply success at the next. Required metadata and permitted missing-data representations must be resolved without inventing clinical information.
+
+\section{Uncertainty and final testing}
+Confidence intervals will use resampling of notes or known independent groups rather than treating fields within a note as independent observations. The proposed small test set supports exploratory feasibility conclusions, not clinical safety certification. Before final evaluation, the compared systems, prompts, checkpoints, mapping rules and evaluator will be frozen. One final evaluation campaign may include the predeclared baseline and final systems; it must not become repeated test-driven model selection.
+
+\chapter{Results}
+\section{Data preparation}
+Only the data-preparation observations in the earlier table are currently available. The annotation pilot, model experiments, normalization evaluation and integration tests have not yet produced study results.
+\pending{Add annotation effort and agreement; per-system extraction and unsupported-fact counts; coverage; uncertainty intervals; normalization; conformance and ingestion results; latency and memory. Label all tables with denominators and configuration IDs.}
+
+\chapter{Discussion}
+\pending{Answer each research question using the final evidence. Discuss reference quality, small-sample uncertainty, duplicate leakage, possible public-data pretraining contamination, proxy-to-target domain shift, terminology coverage, unsupported FHIR operations and operational limitations.}
+Publicly available note examples may have been present in model pretraining; an unseen project test split does not prove absence from pretraining. If the original dataset arrives later, its use will be defined before observing model results. No benchmark result on the proxy corpus will be presented as proof of performance on Belgian hospital records.
+
+\chapter{Conclusion}
+The current contribution is a reproducible initial preparation workflow and a proposed evidence-focused evaluation design. The feasibility of reliable local-model transformation into OpenEMR remains to be established experimentally. Final conclusions will report what was measured, what failed and which safeguards remain necessary.
+
+\appendix
+\chapter{Research record and reproducibility checklist}
+Maintain a dated research diary, decision log, literature matrix, annotation-guide versions and experiment register. Every claimed result should point to a run artifact or reviewed annotation. Keep raw data immutable and preserve previous dataset manifests. Never publish sensitive notes, API secrets or restricted terminologies by default.
+
+\section{Immediate milestone}
+Complete five development annotations with evidence, record annotation time, resolve ambiguous rules and freeze a first guide version. Then implement evaluator fixtures and complete the reference set. These steps are independent of GPU availability.
+
+\backmatter
+\bibliographystyle{plainnat}
+\bibliography{references}
+\end{document}
