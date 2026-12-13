@@ -1,0 +1,756 @@
+{
+  "schema_version": "0.1",
+  "note_id": "mts_3201",
+  "source_sha256": "449f943ac634c33e7710ff0a8c2f2f027cd291185a935298035514b4e21463d5",
+  "status": "draft",
+  "annotator": "Mohammad Omar Sharieff",
+  "reviewer": "",
+  "comment": "AI-assisted annotation pilot; first three items manually checked by the annotator. Full-note annotation remains incomplete.",
+  "items": [
+    {
+      "kind": "reason_for_visit",
+      "text": "sore throat",
+      "assertion": "affirmed",
+      "temporality": "current",
+      "experiencer": "patient",
+      "evidence": {
+        "start": 53,
+        "end": 85,
+        "quote": "sore throat starting last night."
+      },
+      "attributes": [],
+      "review_reasons": []
+    },
+    {
+      "kind": "condition",
+      "text": "Upper respiratory infection",
+      "assertion": "affirmed",
+      "temporality": "current",
+      "experiencer": "patient",
+      "evidence": {
+        "start": 1436,
+        "end": 1478,
+        "quote": "ASSESSMENT:,  Upper respiratory infection."
+      },
+      "attributes": [],
+      "review_reasons": []
+    },
+    {
+      "kind": "observation",
+      "text": "Strep test",
+      "assertion": "affirmed",
+      "temporality": "current",
+      "experiencer": "patient",
+      "evidence": {
+        "start": 1293,
+        "end": 1316,
+        "quote": "Strep test is negative."
+      },
+      "attributes": [
+        {
+          "name": "value",
+          "value": "negative",
+          "evidence": {
+            "start": 1293,
+            "end": 1316,
+            "quote": "Strep test is negative."
+          }
+        }
+      ],
+      "review_reasons": []
+    },
+    {
+      "kind": "observation",
+      "text": "puffy eyes",
+      "assertion": "affirmed",
+      "temporality": "current",
+      "experiencer": "patient",
+      "evidence": {
+        "start": 87,
+        "end": 113,
+        "quote": "Eyes have been very puffy."
+      },
+      "attributes": [],
+      "review_reasons": []
+    },
+    {
+      "kind": "observation",
+      "text": "congestion",
+      "assertion": "affirmed",
+      "temporality": "current",
+      "experiencer": "patient",
+      "evidence": {
+        "start": 159,
+        "end": 169,
+        "quote": "congestion"
+      },
+      "attributes": [],
+      "review_reasons": []
+    },
+    {
+      "kind": "observation",
+      "text": "low-grade fever",
+      "assertion": "affirmed",
+      "temporality": "current",
+      "experiencer": "patient",
+      "evidence": {
+        "start": 230,
+        "end": 245,
+        "quote": "low-grade fever"
+      },
+      "attributes": [],
+      "review_reasons": []
+    },
+    {
+      "kind": "observation",
+      "text": "feeling run down",
+      "assertion": "affirmed",
+      "temporality": "current",
+      "experiencer": "patient",
+      "evidence": {
+        "start": 265,
+        "end": 273,
+        "quote": "run down"
+      },
+      "attributes": [],
+      "review_reasons": []
+    },
+    {
+      "kind": "observation",
+      "text": "tired appearance",
+      "assertion": "affirmed",
+      "temporality": "current",
+      "experiencer": "patient",
+      "evidence": {
+        "start": 275,
+        "end": 295,
+        "quote": "appearing very tired"
+      },
+      "attributes": [],
+      "review_reasons": []
+    },
+    {
+      "kind": "observation",
+      "text": "eating and drinking well",
+      "assertion": "affirmed",
+      "temporality": "current",
+      "experiencer": "patient",
+      "evidence": {
+        "start": 310,
+        "end": 334,
+        "quote": "eating and drinking well"
+      },
+      "attributes": [],
+      "review_reasons": []
+    },
+    {
+      "kind": "observation",
+      "text": "hoarse voice",
+      "assertion": "affirmed",
+      "temporality": "current",
+      "experiencer": "patient",
+      "evidence": {
+        "start": 344,
+        "end": 365,
+        "quote": "voice has been hoarse"
+      },
+      "attributes": [],
+      "review_reasons": []
+    },
+    {
+      "kind": "observation",
+      "text": "coughing",
+      "assertion": "negated",
+      "temporality": "current",
+      "experiencer": "patient",
+      "evidence": {
+        "start": 370,
+        "end": 381,
+        "quote": "no coughing"
+      },
+      "attributes": [],
+      "review_reasons": []
+    },
+    {
+      "kind": "observation",
+      "text": "shortness of breath",
+      "assertion": "negated",
+      "temporality": "current",
+      "experiencer": "patient",
+      "evidence": {
+        "start": 384,
+        "end": 406,
+        "quote": "No shortness of breath"
+      },
+      "attributes": [],
+      "review_reasons": []
+    },
+    {
+      "kind": "observation",
+      "text": "vomiting",
+      "assertion": "negated",
+      "temporality": "current",
+      "experiencer": "patient",
+      "evidence": {
+        "start": 408,
+        "end": 416,
+        "quote": "vomiting"
+      },
+      "attributes": [],
+      "review_reasons": []
+    },
+    {
+      "kind": "observation",
+      "text": "diarrhea",
+      "assertion": "negated",
+      "temporality": "current",
+      "experiencer": "patient",
+      "evidence": {
+        "start": 418,
+        "end": 426,
+        "quote": "diarrhea"
+      },
+      "attributes": [],
+      "review_reasons": []
+    },
+    {
+      "kind": "observation",
+      "text": "abdominal pain",
+      "assertion": "negated",
+      "temporality": "current",
+      "experiencer": "patient",
+      "evidence": {
+        "start": 430,
+        "end": 444,
+        "quote": "abdominal pain"
+      },
+      "attributes": [],
+      "review_reasons": []
+    },
+    {
+      "kind": "medication",
+      "text": "Benadryl",
+      "assertion": "affirmed",
+      "temporality": "past",
+      "experiencer": "patient",
+      "evidence": {
+        "start": 133,
+        "end": 141,
+        "quote": "Benadryl"
+      },
+      "attributes": [
+        {
+          "name": "action",
+          "value": "taken by patient",
+          "evidence": {
+            "start": 133,
+            "end": 141,
+            "quote": "Benadryl"
+          }
+        },
+        {
+          "name": "indication",
+          "value": "congestion",
+          "evidence": {
+            "start": 159,
+            "end": 169,
+            "quote": "congestion"
+          }
+        }
+      ],
+      "review_reasons": [
+        "The note says the patient took Benadryl but does not specify the dose, route, frequency, or exact time. Do not infer these details."
+      ]
+    },
+    {
+      "kind": "condition",
+      "text": "history of allergies",
+      "assertion": "negated",
+      "temporality": "historical",
+      "experiencer": "patient",
+      "evidence": {
+        "start": 494,
+        "end": 517,
+        "quote": "no history of allergies"
+      },
+      "attributes": [],
+      "review_reasons": [
+        "The note reports no history of allergies. This is a reported history, not evidence that a formal allergy assessment was performed."
+      ]
+    },
+    {
+      "kind": "condition",
+      "text": "episodes of high blood pressure",
+      "assertion": "affirmed",
+      "temporality": "historical",
+      "experiencer": "patient",
+      "evidence": {
+        "start": 554,
+        "end": 585,
+        "quote": "episodes of high blood pressure"
+      },
+      "attributes": [],
+      "review_reasons": [
+        "The note describes a history of episodes of high blood pressure. It does not establish a current hypertension diagnosis or provide blood pressure measurements."
+      ]
+    },
+    {
+      "kind": "observation",
+      "text": "weight gain",
+      "assertion": "affirmed",
+      "temporality": "current",
+      "experiencer": "patient",
+      "evidence": {
+        "start": 595,
+        "end": 642,
+        "quote": "weight is up about 14 pounds from the last year"
+      },
+      "attributes": [
+        {
+          "name": "amount",
+          "value": "about 14 pounds",
+          "evidence": {
+            "start": 595,
+            "end": 642,
+            "quote": "weight is up about 14 pounds from the last year"
+          }
+        },
+        {
+          "name": "comparison_period",
+          "value": "last year",
+          "evidence": {
+            "start": 595,
+            "end": 642,
+            "quote": "weight is up about 14 pounds from the last year"
+          }
+        }
+      ],
+      "review_reasons": [
+        "The note reports a weight increase but does not provide the patient's actual weight or exact dates of comparison."
+      ]
+    },
+    {
+      "kind": "observation",
+      "text": "no one else at home is sick",
+      "assertion": "affirmed",
+      "temporality": "current",
+      "experiencer": "other",
+      "evidence": {
+        "start": 680,
+        "end": 708,
+        "quote": "No one else at home is sick."
+      },
+      "attributes": [],
+      "review_reasons": [
+        "This is contextual family/household information rather than a finding about the patient. Confirm whether household-contact information belongs in the annotation scope."
+      ]
+    },
+    {
+      "kind": "observation",
+      "text": "no acute distress",
+      "assertion": "negated",
+      "temporality": "current",
+      "experiencer": "patient",
+      "evidence": {
+        "start": 769,
+        "end": 789,
+        "quote": "in no acute distress"
+      },
+      "attributes": [],
+      "review_reasons": []
+    },
+    {
+      "kind": "observation",
+      "text": "no cervical adenopathy",
+      "assertion": "negated",
+      "temporality": "current",
+      "experiencer": "patient",
+      "evidence": {
+        "start": 798,
+        "end": 824,
+        "quote": "Supple without adenopathy."
+      },
+      "attributes": [],
+      "review_reasons": [
+        "The note says the neck is supple and without adenopathy. The annotation captures the negative adenopathy finding; consider whether 'neck supple' should be a separate normal examination finding in your schema."
+      ]
+    },
+    {
+      "kind": "observation",
+      "text": "pharyngeal erythema",
+      "assertion": "negated",
+      "temporality": "current",
+      "experiencer": "patient",
+      "evidence": {
+        "start": 934,
+        "end": 957,
+        "quote": "No erythema or exudate."
+      },
+      "attributes": [],
+      "review_reasons": []
+    },
+    {
+      "kind": "observation",
+      "text": "pharyngeal exudate",
+      "assertion": "negated",
+      "temporality": "current",
+      "experiencer": "patient",
+      "evidence": {
+        "start": 934,
+        "end": 957,
+        "quote": "No erythema or exudate."
+      },
+      "attributes": [],
+      "review_reasons": []
+    },
+    {
+      "kind": "observation",
+      "text": "posterior pharyngeal drainage",
+      "assertion": "affirmed",
+      "temporality": "current",
+      "experiencer": "patient",
+      "evidence": {
+        "start": 959,
+        "end": 1006,
+        "quote": "Some drainage is seen in the posterior pharynx."
+      },
+      "attributes": [],
+      "review_reasons": [
+        "The note does not specify the nature or cause of the drainage. Do not infer postnasal drip unless the annotation guide explicitly permits that normalization."
+      ]
+    },
+    {
+      "kind": "observation",
+      "text": "swollen and red nares",
+      "assertion": "affirmed",
+      "temporality": "current",
+      "experiencer": "patient",
+      "evidence": {
+        "start": 1016,
+        "end": 1029,
+        "quote": "Swollen, red."
+      },
+      "attributes": [],
+      "review_reasons": [
+        "The surrounding section is labelled 'Nares', so these findings refer to the nares. The evidence span itself does not repeat the anatomical site."
+      ]
+    },
+    {
+      "kind": "observation",
+      "text": "nasal drainage",
+      "assertion": "negated",
+      "temporality": "current",
+      "experiencer": "patient",
+      "evidence": {
+        "start": 1031,
+        "end": 1048,
+        "quote": "No drainage seen."
+      },
+      "attributes": [],
+      "review_reasons": [
+        "The surrounding section is labelled 'Nares'; this is interpreted as no drainage seen from the nares."
+      ]
+    },
+    {
+      "kind": "observation",
+      "text": "sinus tenderness",
+      "assertion": "negated",
+      "temporality": "current",
+      "experiencer": "patient",
+      "evidence": {
+        "start": 1050,
+        "end": 1070,
+        "quote": "No sinus tenderness."
+      },
+      "attributes": [],
+      "review_reasons": []
+    },
+    {
+      "kind": "observation",
+      "text": "clear eyes",
+      "assertion": "affirmed",
+      "temporality": "current",
+      "experiencer": "patient",
+      "evidence": {
+        "start": 1072,
+        "end": 1087,
+        "quote": "Eyes are clear."
+      },
+      "attributes": [],
+      "review_reasons": [
+        "The phrase 'eyes are clear' is not further defined. Avoid interpreting it as a specific diagnosis or as proof that the earlier reported puffiness has resolved."
+      ]
+    },
+    {
+      "kind": "observation",
+      "text": "nonlabored respirations",
+      "assertion": "affirmed",
+      "temporality": "current",
+      "experiencer": "patient",
+      "evidence": {
+        "start": 1096,
+        "end": 1136,
+        "quote": "Respirations are regular and nonlabored."
+      },
+      "attributes": [],
+      "review_reasons": []
+    },
+    {
+      "kind": "observation",
+      "text": "lungs clear to auscultation",
+      "assertion": "affirmed",
+      "temporality": "current",
+      "experiencer": "patient",
+      "evidence": {
+        "start": 1145,
+        "end": 1178,
+        "quote": "Clear to auscultation throughout."
+      },
+      "attributes": [],
+      "review_reasons": []
+    },
+    {
+      "kind": "observation",
+      "text": "regular heart rhythm without murmur",
+      "assertion": "affirmed",
+      "temporality": "current",
+      "experiencer": "patient",
+      "evidence": {
+        "start": 1187,
+        "end": 1217,
+        "quote": "Regular rhythm without murmur."
+      },
+      "attributes": [],
+      "review_reasons": []
+    },
+    {
+      "kind": "observation",
+      "text": "skin rash",
+      "assertion": "negated",
+      "temporality": "current",
+      "experiencer": "patient",
+      "evidence": {
+        "start": 1270,
+        "end": 1278,
+        "quote": "No rash."
+      },
+      "attributes": [],
+      "review_reasons": []
+    },
+    {
+      "kind": "observation",
+      "text": "Strep culture",
+      "assertion": "affirmed",
+      "temporality": "current",
+      "experiencer": "patient",
+      "evidence": {
+        "start": 1318,
+        "end": 1344,
+        "quote": "Strep culture is negative."
+      },
+      "attributes": [
+        {
+          "name": "value",
+          "value": "negative",
+          "evidence": {
+            "start": 1318,
+            "end": 1344,
+            "quote": "Strep culture is negative."
+          }
+        }
+      ],
+      "review_reasons": []
+    },
+    {
+      "kind": "observation",
+      "text": "sinus imaging result",
+      "assertion": "affirmed",
+      "temporality": "current",
+      "experiencer": "patient",
+      "evidence": {
+        "start": 1358,
+        "end": 1435,
+        "quote": "Water's View of the sinuses is negative for any sinusitis or acute infection."
+      },
+      "attributes": [
+        {
+          "name": "value",
+          "value": "negative",
+          "evidence": {
+            "start": 1358,
+            "end": 1435,
+            "quote": "Water's View of the sinuses is negative for any sinusitis or acute infection."
+          }
+        },
+        {
+          "name": "method",
+          "value": "Water's View of the sinuses",
+          "evidence": {
+            "start": 1358,
+            "end": 1435,
+            "quote": "Water's View of the sinuses is negative for any sinusitis or acute infection."
+          }
+        }
+      ],
+      "review_reasons": [
+        "The note reports a negative imaging result. The exact imaging modality and terminology may need confirmation against the annotation guide."
+      ]
+    },
+    {
+      "kind": "plan",
+      "text": "symptomatic treatment",
+      "assertion": "affirmed",
+      "temporality": "current",
+      "experiencer": "patient",
+      "evidence": {
+        "start": 1506,
+        "end": 1528,
+        "quote": "treat symptomatically."
+      },
+      "attributes": [],
+      "review_reasons": []
+    },
+    {
+      "kind": "medication",
+      "text": "Levall",
+      "assertion": "affirmed",
+      "temporality": "current",
+      "experiencer": "patient",
+      "evidence": {
+        "start": 1546,
+        "end": 1605,
+        "quote": "samples of Levall for the congestion and as an expectorant."
+      },
+      "attributes": [
+        {
+          "name": "action",
+          "value": "samples given to patient",
+          "evidence": {
+            "start": 1546,
+            "end": 1605,
+            "quote": "samples of Levall for the congestion and as an expectorant."
+          }
+        },
+        {
+          "name": "indication",
+          "value": "congestion",
+          "evidence": {
+            "start": 1546,
+            "end": 1605,
+            "quote": "samples of Levall for the congestion and as an expectorant."
+          }
+        },
+        {
+          "name": "purpose",
+          "value": "expectorant",
+          "evidence": {
+            "start": 1546,
+            "end": 1605,
+            "quote": "samples of Levall for the congestion and as an expectorant."
+          }
+        }
+      ],
+      "review_reasons": [
+        "The transcription spells the product name 'Levall'. Confirm the medication identity and spelling before normalizing it. The note does not state dose, route, or frequency."
+      ]
+    },
+    {
+      "kind": "plan",
+      "text": "push fluids",
+      "assertion": "affirmed",
+      "temporality": "current",
+      "experiencer": "patient",
+      "evidence": {
+        "start": 1607,
+        "end": 1628,
+        "quote": "Push fluids and rest."
+      },
+      "attributes": [],
+      "review_reasons": []
+    },
+    {
+      "kind": "plan",
+      "text": "rest",
+      "assertion": "affirmed",
+      "temporality": "current",
+      "experiencer": "patient",
+      "evidence": {
+        "start": 1607,
+        "end": 1628,
+        "quote": "Push fluids and rest."
+      },
+      "attributes": [],
+      "review_reasons": []
+    },
+    {
+      "kind": "medication",
+      "text": "ibuprofen",
+      "assertion": "affirmed",
+      "temporality": "current",
+      "experiencer": "patient",
+      "evidence": {
+        "start": 1630,
+        "end": 1674,
+        "quote": "May use ibuprofen or Tylenol for discomfort."
+      },
+      "attributes": [
+        {
+          "name": "action",
+          "value": "may use; suggested",
+          "evidence": {
+            "start": 1630,
+            "end": 1674,
+            "quote": "May use ibuprofen or Tylenol for discomfort."
+          }
+        },
+        {
+          "name": "indication",
+          "value": "discomfort",
+          "evidence": {
+            "start": 1630,
+            "end": 1674,
+            "quote": "May use ibuprofen or Tylenol for discomfort."
+          }
+        }
+      ],
+      "review_reasons": [
+        "This is a suggestion, not evidence that the patient actually took ibuprofen. No dose, route, or frequency is provided."
+      ]
+    },
+    {
+      "kind": "medication",
+      "text": "Tylenol",
+      "assertion": "affirmed",
+      "temporality": "current",
+      "experiencer": "patient",
+      "evidence": {
+        "start": 1630,
+        "end": 1674,
+        "quote": "May use ibuprofen or Tylenol for discomfort."
+      },
+      "attributes": [
+        {
+          "name": "action",
+          "value": "may use; suggested",
+          "evidence": {
+            "start": 1630,
+            "end": 1674,
+            "quote": "May use ibuprofen or Tylenol for discomfort."
+          }
+        },
+        {
+          "name": "indication",
+          "value": "discomfort",
+          "evidence": {
+            "start": 1630,
+            "end": 1674,
+            "quote": "May use ibuprofen or Tylenol for discomfort."
+          }
+        }
+      ],
+      "review_reasons": [
+        "This is a suggestion, not evidence that the patient actually took Tylenol. The note does not specify dose, route, or frequency."
+      ]
+    }
+  ]
+}
